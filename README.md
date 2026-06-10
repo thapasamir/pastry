@@ -1,4 +1,4 @@
-# Pastry — the semantic clipboard for macOS
+# Pastry — the semantic clipboard for macOS that work locally
 
 **Your clipboard, searchable by meaning.** Every clipboard manager can find
 the word you typed; Pastry finds the *thing you meant*. Press ⌘⇧V and type
@@ -6,17 +6,16 @@ the word you typed; Pastry finds the *thing you meant*. Press ⌘⇧V and type
 Pastry runs your words through a local embedding model and surfaces the clip
 you're thinking of, even when it shares no words with your search.
 
-```
-        ⌘⇧V  →  ┌──────────────────────────────────────────┐
-                │ 🔍 that postgres query…                   │
-                ├──────────────────────────────────────────┤
-                │ All  Text  Links  Email  Colors  Code  📷 │
-                ├──────────────────────────────────────────┤
-                │ ⌨︎  SELECT * FROM users WHERE…    2m ago  │
-                │ ⌨︎  DROP TABLE IF EXISTS…         1h ago  │
-                │ 🔗 github.com/…/pull/42           3h ago  │
-                └──────────────────────────────────────────┘
-```
+![Searching "postgres query" surfaces a SQL clip that shares no words with the query — matched purely by meaning](docs/screenshot-semantic-search.jpg)
+
+*Typing "postgres query" finds `SELECT * FROM users WHERE …` — the clip and
+the search share no words; the embedding model matches them by meaning.*
+
+![The recent-clips view: filter chips for each content kind, image clips with thumbnails, source-app icons, and keyboard hints in the footer](docs/screenshot-recent-clips.jpg)
+
+*Everything you copy in one place: filter chips (Tab cycles them), screenshot
+thumbnails with dimensions and size, per-clip source apps, and keyboard-first
+actions in the footer.*
 
 ## Features
 
