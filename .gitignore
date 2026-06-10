@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# Local engine data (never commit a user's clipboard history)
+.pastry/
+*.sqlite3
+chroma/
+images/
+
+# Editor / agent local state
+.claude/
+.DS_Store
