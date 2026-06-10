@@ -30,5 +30,12 @@ app: build
 run: app
 	open $(BUNDLE)
 
+# Distributable zip for a GitHub Release: users who download it never need
+# the Command Line Tools (install.sh skips the build when the app is present).
+# ditto preserves the bundle structure and signature better than plain zip.
+release: app
+	ditto -c -k --keepParent $(BUNDLE) Pastry-macOS.zip
+	@echo "release artifact: app/Pastry-macOS.zip"
+
 clean:
-	rm -rf $(BUILD) $(BUNDLE)
+	rm -rf $(BUILD) $(BUNDLE) Pastry-macOS.zip

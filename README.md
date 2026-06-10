@@ -22,10 +22,20 @@ Everything stays on your Mac. There are no network calls.
 ./install.sh
 ```
 
-The installer checks for the Xcode Command Line Tools, installs `uv` if needed,
-sets up the Python engine, runs the test suite, pre-downloads the embedding
-model (~80 MB), builds `Pastry.app`, and launches it. Flags: `--no-model`
-(skip the model download), `--no-launch` (build only).
+The installer installs `uv` if needed, sets up the Python engine, runs the
+test suite, pre-downloads the embedding model (~80 MB), and launches the app.
+
+If `app/Pastry.app` is already present (a release download, or a previous
+build) it is used as-is and **no build tools are required**. Only when
+compiling from source does the installer ask for the Xcode Command Line Tools.
+Flags: `--no-model` (skip the model download), `--no-launch` (set up only),
+`--rebuild` (force a recompile).
+
+Maintainers: `make -C app release` produces `app/Pastry-macOS.zip` — attach it
+to a GitHub Release so end users get the no-build-tools path. (Without an
+Apple Developer ID the app is ad-hoc signed; the installer clears the
+quarantine flag that macOS puts on downloads, which is why downloaded users
+should run `./install.sh` rather than double-clicking the app directly.)
 
 ## How it fits together
 
