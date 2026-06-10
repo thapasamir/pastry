@@ -1,20 +1,61 @@
-# Pastry
+# Pastry — the semantic clipboard for macOS
 
-A Spotlight-style clipboard manager for macOS: press ⌘⇧V, search everything
-you've ever copied — by meaning, not just words — and paste it back.
+**Your clipboard, searchable by meaning.** Every clipboard manager can find
+the word you typed; Pastry finds the *thing you meant*. Press ⌘⇧V and type
+"that postgres query", "the api key from this morning", or "mike's address" —
+Pastry runs your words through a local embedding model and surfaces the clip
+you're thinking of, even when it shares no words with your search.
 
-The Swift menu-bar app lives in `app/`; the Python engine is a small background
-daemon that:
+```
+        ⌘⇧V  →  ┌──────────────────────────────────────────┐
+                │ 🔍 that postgres query…                   │
+                ├──────────────────────────────────────────┤
+                │ All  Text  Links  Email  Colors  Code  📷 │
+                ├──────────────────────────────────────────┤
+                │ ⌨︎  SELECT * FROM users WHERE…    2m ago  │
+                │ ⌨︎  DROP TABLE IF EXISTS…         1h ago  │
+                │ 🔗 github.com/…/pull/42           3h ago  │
+                └──────────────────────────────────────────┘
+```
 
-- watches the macOS clipboard and silently stores everything you copy — text
-  **and images/screenshots** (saved as PNGs, deduped by content, with the
-  source app recorded),
-- indexes each clip for **hybrid** search — exact substring matches first (ids,
-  hashes, partial URLs), then **semantic** matches (so "that postgres query"
-  finds the SQL you copied an hour ago), and
-- answers the Swift UI over a local Unix socket.
+## Features
 
-Everything stays on your Mac. There are no network calls.
+**Search that understands you**
+- **Semantic search** — describe a clip in your own words; a local
+  `all-MiniLM-L6-v2` embedding model (via ChromaDB) matches by meaning.
+- **Hybrid ranking** — exact substring hits (ids, hashes, partial URLs) rank
+  first, semantic matches fill in behind, so literal lookups never get lost.
+- **Filter chips** — narrow to Text / Links / Email / Colors / Code / Images
+  with a click, or cycle them with Tab while typing.
+
+**Captures everything, quietly**
+- **Text and images** — screenshots and copied pictures are stored as PNGs,
+  deduplicated by content, shown as thumbnails.
+- **Source tracking** — every clip remembers which app it was copied from,
+  shown as the app's icon in the list.
+- **Smart kinds** — URLs, emails, hex colors (with a live color swatch), and
+  code (rendered monospaced) are detected automatically.
+- **Privacy-aware** — content that password managers mark concealed/transient
+  is never stored.
+
+**Fast to use**
+- **Spotlight-style panel** — ⌘⇧V anywhere (the shortcut is configurable);
+  arrow keys + Enter to copy, ⌘1–⌘9 to grab a result instantly.
+- **Pin, preview, drag** — pin keepers to the top (⌘P), preview full content
+  with metadata, drag clips straight into other apps (images drag as files).
+- **Re-copy bumps, never duplicates** — copying the same thing again just
+  floats it back to the top.
+
+**Yours to control**
+- **100% local** — no network calls, no accounts; the model runs on your Mac
+  and all data lives in `~/.pastry` (delete the folder to wipe everything).
+- **Retention rules** — cap history by count or age, with a separate (usually
+  shorter) age limit for disk-hungry images. Pinned clips are never pruned.
+- **Starts at login** — optional, one toggle in Settings.
+
+Under the hood it's a Swift menu-bar app (`app/`) talking over a local Unix
+socket to a small Python daemon (`engine/`) that watches the clipboard and
+owns storage + search.
 
 ## Install (one command)
 
