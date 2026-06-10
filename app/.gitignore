@@ -1,0 +1,7 @@
+# SwiftPM
+.build/
+.swiftpm/
+Package.resolved
+
+# Assembled bundle (produced by `make app`)
+Pastry.app/
