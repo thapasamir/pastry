@@ -56,26 +56,40 @@ Under the hood it's a Swift menu-bar app (`app/`) talking over a local Unix
 socket to a small Python daemon (`engine/`) that watches the clipboard and
 owns storage + search.
 
-## Install (one command)
+## Install
+
+### Download (recommended — nothing to build)
+
+1. Download **`Pastry.dmg`** from the [latest release](https://github.com/thapasamir/pastry/releases/latest).
+2. Open it and drag **Pastry** into **Applications**.
+3. **First launch only:** right-click Pastry → **Open** → **Open** (this clears
+   macOS Gatekeeper once; every launch after is a normal double-click).
+
+That's it — no Python, no terminal, no Xcode. The app ships its own Python
+engine and the embedding model inside it, so search works offline immediately.
+
+> The app is ad-hoc signed (no paid Apple Developer ID), which is why macOS
+> needs the one-time right-click → Open. It's currently **Apple Silicon only**
+> (M1 or newer), macOS 14+.
+
+### From source (one command)
 
 ```sh
 ./install.sh
 ```
 
-The installer installs `uv` if needed, sets up the Python engine, runs the
-test suite, pre-downloads the embedding model (~80 MB), and launches the app.
+For developers and Intel Macs. The installer installs `uv` if needed, sets up
+the Python engine, runs the test suite, pre-downloads the embedding model
+(~80 MB), and launches the app — building `Pastry.app` from source, which is
+the only path that needs the Xcode Command Line Tools. Flags: `--no-model`,
+`--no-launch` (set up only), `--rebuild` (force a recompile).
 
-If `app/Pastry.app` is already present (a release download, or a previous
-build) it is used as-is and **no build tools are required**. Only when
-compiling from source does the installer ask for the Xcode Command Line Tools.
-Flags: `--no-model` (skip the model download), `--no-launch` (set up only),
-`--rebuild` (force a recompile).
-
-Maintainers: `make -C app release` produces `app/Pastry-macOS.zip` — attach it
-to a GitHub Release so end users get the no-build-tools path. (Without an
-Apple Developer ID the app is ad-hoc signed; the installer clears the
-quarantine flag that macOS puts on downloads, which is why downloaded users
-should run `./install.sh` rather than double-clicking the app directly.)
+Maintainers: `make -C app dmg` produces the self-contained `app/Pastry.dmg`
+(~210 MB) to attach to a GitHub Release — that's the download path above. See
+[docs/RELEASING.md](docs/RELEASING.md) for the full release process and how the
+bundled app works. (`make -C app release` still produces the thin
+`Pastry-macOS.zip`, which has no engine inside and only works beside a source
+checkout's `.venv`.)
 
 ## How it fits together
 

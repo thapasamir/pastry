@@ -29,6 +29,13 @@ class SemanticIndex:
     ) -> None:
         import chromadb
 
+        from .bundled_model import seed_model_cache
+
+        # When running from the bundled app, make the shipped model available to
+        # Chroma's default embedder before it looks for one, so a fresh install
+        # works offline. No-op in the source/dev workflow.
+        seed_model_cache()
+
         self._max_distance = max_distance
 
         # Telemetry off, persistence on; this is a strictly local index.

@@ -3,5 +3,7 @@
 .swiftpm/
 Package.resolved
 
-# Assembled bundle (produced by `make app`)
+# Assembled bundle (produced by `make app`) and release artifacts
 Pastry.app/
+Pastry-macOS.zip
+Pastry.dmg
